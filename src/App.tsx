@@ -9,6 +9,7 @@ import {
 import { lazy, Suspense, useEffect, useState } from "react"
 
 const AboutPage = lazy(() => import("./pages/AboutPage"))
+const TermsPage = lazy(() => import("./pages/TermsPage"))
 const CategoryPage = lazy(() =>
   import("./components/ui/CategoryPage").then((module) => ({
     default: module.CategoryPage,
@@ -140,7 +141,11 @@ export default function App() {
         return
       }
 
-      const nextRoute = hash.startsWith("#/") ? hash.slice(2).split("/")[0] : ""
+      const pathRoute = window.location.pathname
+        .replace(/^\/+|\/+$/g, "")
+        .split("/")[0]
+      const nextRoute =
+        pathRoute || (hash.startsWith("#/") ? hash.slice(2).split("/")[0] : "")
       setRoute(nextRoute)
       if (nextRoute && nextRoute !== route) window.scrollTo({ top: 0 })
     }
@@ -152,6 +157,14 @@ export default function App() {
     return (
       <Suspense fallback={null}>
         <AboutPage />
+      </Suspense>
+    )
+  }
+
+  if (route === "terms") {
+    return (
+      <Suspense fallback={null}>
+        <TermsPage />
       </Suspense>
     )
   }

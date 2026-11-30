@@ -1,6 +1,18 @@
+import { useEffect, useState } from "react"
+import { ArrowUp } from "lucide-react"
+
 const ASSET_BASE = "/assets"
 
 export function Footer() {
+  const [showScrollToTop, setShowScrollToTop] = useState(false)
+
+  useEffect(() => {
+    const updateVisibility = () => setShowScrollToTop(window.scrollY > 300)
+    updateVisibility()
+    window.addEventListener("scroll", updateVisibility, { passive: true })
+    return () => window.removeEventListener("scroll", updateVisibility)
+  }, [])
+
   return (
     <footer>
       <div className="section-shell">
@@ -23,6 +35,7 @@ export function Footer() {
             <a href="/#services">Services</a>
             <a href="/about/">About</a>
             <a href="/#contact">Contact</a>
+            <a href="/terms/">Terms &amp; Conditions</a>
           </nav>
           <div className="footer-links">
             <span className="footer-heading">Social Media</span>
@@ -55,6 +68,24 @@ export function Footer() {
           <span>Ideas create a ripple.</span>
         </div>
       </div>
+      <button
+        className={`scroll-to-top${showScrollToTop ? " is-visible" : ""}`}
+        type="button"
+        aria-label="Scroll to top"
+        aria-hidden={!showScrollToTop}
+        tabIndex={showScrollToTop ? 0 : -1}
+        onClick={() =>
+          window.scrollTo({
+            top: 0,
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+              .matches
+              ? "auto"
+              : "smooth",
+          })
+        }
+      >
+        <ArrowUp aria-hidden="true" size={20} strokeWidth={2} />
+      </button>
     </footer>
   )
 }

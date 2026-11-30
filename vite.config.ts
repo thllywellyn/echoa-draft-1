@@ -35,6 +35,12 @@ const seoPages = [
       'Meet ECHOA, a brand content company combining strategy, creative direction and production for fashion, jewellery, beauty and lifestyle brands.',
   },
   {
+    path: 'terms',
+    title: 'Terms & Conditions | ECHOA',
+    description:
+      'Read the terms and conditions governing access to and use of the ECHOA website.',
+  },
+  {
     path: 'fashion',
     title: 'Fashion Content Production | ECHOA',
     description:
@@ -118,7 +124,7 @@ function staticSeoPages(siteUrl: string): Plugin {
               '@type':
                 page.path === 'about'
                   ? 'AboutPage'
-                  : page.path
+                  : page.path && page.path !== 'terms'
                     ? 'CollectionPage'
                     : 'WebPage',
               '@id': `${pageUrl}#webpage`,
@@ -201,7 +207,10 @@ function staticSeoPages(siteUrl: string): Plugin {
           '',
           '## Portfolio',
           ...seoPages
-            .filter((page) => page.path && page.path !== 'about')
+            .filter(
+              (page) =>
+                page.path && page.path !== 'about' && page.path !== 'terms',
+            )
             .map(
               (page) =>
                 `- [${page.title.replace(/ \| ECHOA$/, '')}](${siteUrl}/${page.path}/): ${page.description}`,
