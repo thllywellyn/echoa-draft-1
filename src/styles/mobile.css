@@ -120,6 +120,7 @@ Mobile styles (600px and below)
   }
 
   .work-carousel__controls {
+    display: none;
     top: -180px;
   }
 

@@ -1,259 +1,147 @@
-
-import { useEffect, useRef, useCallback } from "react"
+import { useEffect, useRef, useState } from "react"
 
 export interface WorkItem {
   title: string
   image: string
-  position: string
+  position?: string
   href?: string
 }
 
 export function WorkGrid({ items }: { items: WorkItem[] }) {
-  const carouselRef = useRef<HTMLDivElement>(null)
-  const isPointerDownRef = useRef(false)
-  const pauseUntilRef = useRef(0)
-  const loopWidthRef = useRef(0)
-  const animationFrameRef = useRef<number>(0)
+  const trackRef = useRef<HTMLDivElement>(null)
+  const [paused, setPaused] = useState(false)
 
-  const getLoopWidth = useCallback(() => {
-    const carousel = carouselRef.current
-    const group = carousel?.querySelector<HTMLElement>(
-      ".work-grid__group"
-    )
+  const move = (direction: number) => {
+    const track = trackRef.current
+    if (!track) return
 
-    if (!carousel || !group) return 0
+    const card = track.querySelector(".work-card") as HTMLElement
+    if (!card) return
 
-    return group.offsetWidth
-  }, [])
+    const gap = parseFloat(getComputedStyle(track).gap) || 0
+    const step = card.offsetWidth + gap
 
-  const normalizePosition = useCallback(() => {
-    const carousel = carouselRef.current
-    const width = loopWidthRef.current
-
-    if (!carousel || width <= 0) return
-
-    const left = carousel.scrollLeft
-
-    // Keep the carousel inside the middle copy.
-    if (left < width) {
-      carousel.scrollLeft = left + width
-    } else if (left >= width * 2) {
-      carousel.scrollLeft = left - width
-    }
-  }, [])
-
-  useEffect(() => {
-    const carousel = carouselRef.current
-    if (!carousel || items.length === 0) return
-
-    let destroyed = false
-    let previousTime = 0
-
-    const updateDimensions = () => {
-      const width = getLoopWidth()
-
-      if (width <= 0) return
-
-      loopWidthRef.current = width
-
-      // Start at the second copy.
-      carousel.scrollLeft = width
-    }
-
-    updateDimensions()
-
-    const resizeObserver = new ResizeObserver(() => {
-      updateDimensions()
+    track.scrollBy({
+      left: direction * step,
+      behavior: "smooth",
     })
 
-    resizeObserver.observe(carousel)
+    setPaused(true)
 
-    const group = carousel.querySelector(".work-grid__group")
-    if (group) resizeObserver.observe(group)
+    window.setTimeout(() => setPaused(false), 2000)
+  }
+
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track || items.length === 0) return
 
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     )
 
-    if (reducedMotion.matches) {
-      return () => resizeObserver.disconnect()
-    }
+    if (reducedMotion.matches) return
 
-    const hoverCapability = window.matchMedia("(hover: hover)")
+    let animationId = 0
+    let previousTime = 0
+    let offset = 0
+
+    const speed = 0.035
 
     const animate = (time: number) => {
-      if (destroyed) return
+      if (!previousTime) previousTime = time
 
-      if (previousTime !== 0) {
-        const elapsed = Math.min(time - previousTime, 50)
+      const delta = Math.min(time - previousTime, 40)
+      previousTime = time
 
-        const isPaused =
-          (hoverCapability.matches && carousel.matches(":hover")) ||
-          carousel.parentElement?.querySelector(":focus-visible") !== null ||
-          isPointerDownRef.current ||
-          time < pauseUntilRef.current
+      if (!paused && !reducedMotion.matches) {
+        offset += delta * speed
 
-        const width = loopWidthRef.current
+        const firstGroup = track.querySelector(
+          ".work-grid__group"
+        ) as HTMLElement
 
-        if (!isPaused && width > 0) {
-          const speed = width / 36000
+        if (firstGroup) {
+          const width = firstGroup.offsetWidth
 
-          carousel.scrollLeft += elapsed * speed
-
-          normalizePosition()
+          if (width > 0) {
+            offset %= width
+            track.scrollLeft = offset + width
+          }
         }
       }
 
-      previousTime = time
-      animationFrameRef.current =
-        window.requestAnimationFrame(animate)
+      animationId = requestAnimationFrame(animate)
     }
 
-    animationFrameRef.current =
-      window.requestAnimationFrame(animate)
+    animationId = requestAnimationFrame(animate)
 
-    return () => {
-      destroyed = true
-      resizeObserver.disconnect()
-      window.cancelAnimationFrame(animationFrameRef.current)
-    }
-  }, [items.length, getLoopWidth, normalizePosition])
+    return () => cancelAnimationFrame(animationId)
+  }, [paused, items.length])
 
-  const moveCarousel = (direction: -1 | 1) => {
-    const carousel = carouselRef.current
-
-    if (!carousel) return
-
-    const group = carousel.querySelector<HTMLElement>(
-      ".work-grid__group"
-    )
-
-    const firstCard = group?.querySelector<HTMLElement>(
-      ".work-card"
-    )
-
-    const secondCard = firstCard?.nextElementSibling as
-      | HTMLElement
-      | null
-
-    if (!group || !firstCard) return
-
-    const width = loopWidthRef.current
-
-    if (width <= 0) return
-
-    const step = secondCard
-      ? secondCard.offsetLeft - firstCard.offsetLeft
-      : firstCard.offsetWidth
-
-    const currentPosition =
-      carousel.scrollLeft - width
-
-    const nextPosition =
-      width +
-      currentPosition +
-      direction * step
-
-    pauseUntilRef.current = performance.now() + 1200
-
-    carousel.scrollTo({
-      left: nextPosition,
-      behavior: window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches
-        ? "auto"
-        : "smooth",
-    })
-  }
-
-  const handlePointerDown = () => {
-    isPointerDownRef.current = true
-  }
-
-  const handlePointerUp = () => {
-    isPointerDownRef.current = false
-    pauseUntilRef.current = performance.now() + 1200
-  }
-
-  const renderItems = (duplicate: boolean) =>
+  const renderCards = (duplicate = false) =>
     items.map((item, index) => (
       <article
         className="work-card"
-        key={`${duplicate ? "duplicate" : "original"}-${item.title}-${index}`}
+        key={`${duplicate ? "copy" : "main"}-${index}`}
         aria-hidden={duplicate || undefined}
       >
-        {item.href ? (
-          <a
-            className="work-card__link"
-            href={item.href}
-            aria-label={`View ${item.title} category`}
-            tabIndex={duplicate ? -1 : undefined}
-          >
-            <img
-              src={item.image}
-              alt={`${item.title} concept photography`}
-              style={{ objectPosition: item.position }}
-              draggable={false}
-              loading="lazy"
-              decoding="async"
-            />
+        <a
+          className="work-card__link"
+          href={item.href || undefined}
+          tabIndex={duplicate ? -1 : undefined}
+          onClick={!item.href ? (event) => event.preventDefault() : undefined}
+        >
+          <img
+            src={item.image}
+            alt={item.title}
+            style={{ objectPosition: item.position || "center" }}
+            draggable={false}
+          />
 
-            <div className="work-card__shade" />
+          <div className="work-card__shade" />
 
-            <div className="work-card__label">
-              <span>
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3>{item.title}</h3>
-            </div>
-          </a>
-        ) : (
-          <>
-            <img
-              src={item.image}
-              alt={`${item.title} concept photography`}
-              style={{ objectPosition: item.position }}
-              draggable={false}
-              loading="lazy"
-              decoding="async"
-            />
-
-            <div className="work-card__shade" />
-
-            <div className="work-card__label">
-              <span>
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3>{item.title}</h3>
-            </div>
-          </>
-        )}
+          <div className="work-card__label">
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <h3>{item.title}</h3>
+          </div>
+        </a>
       </article>
     ))
 
   return (
-    <div className="work-carousel-shell">
+    <div
+      className="work-carousel-shell"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onTouchStart={() => setPaused(true)}
+      onTouchEnd={() => {
+        window.setTimeout(() => setPaused(false), 2000)
+      }}
+      onFocus={() => setPaused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setPaused(false)
+        }
+      }}
+    >
       <div
         className="work-carousel"
+        ref={trackRef}
         role="region"
         aria-label="Work categories"
-        ref={carouselRef}
-        onPointerDown={handlePointerDown}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerUp}
-        onScroll={normalizePosition}
+        tabIndex={0}
       >
         <div className="work-grid">
           <div className="work-grid__group" aria-hidden="true">
-            {renderItems(true)}
+            {renderCards(true)}
           </div>
 
           <div className="work-grid__group">
-            {renderItems(false)}
+            {renderCards()}
           </div>
 
           <div className="work-grid__group" aria-hidden="true">
-            {renderItems(true)}
+            {renderCards(true)}
           </div>
         </div>
       </div>
@@ -263,22 +151,18 @@ export function WorkGrid({ items }: { items: WorkItem[] }) {
           type="button"
           className="work-carousel__button"
           aria-label="Previous category"
-          onClick={() => moveCarousel(-1)}
+          onClick={() => move(-1)}
         >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m15 18-6-6 6-6" />
-          </svg>
+          &#8592;
         </button>
 
         <button
           type="button"
           className="work-carousel__button"
           aria-label="Next category"
-          onClick={() => moveCarousel(1)}
+          onClick={() => move(1)}
         >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m9 18 6-6-6-6" />
-          </svg>
+          &#8594;
         </button>
       </div>
     </div>
