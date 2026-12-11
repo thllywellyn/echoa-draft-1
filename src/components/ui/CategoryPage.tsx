@@ -153,7 +153,7 @@ export function CategoryPage({
           <img
             src={item.url}
             alt=""
-            loading="lazy"
+            // loading="lazy"
             decoding="async"
           />
         )}
