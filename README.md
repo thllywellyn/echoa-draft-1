@@ -20,6 +20,6 @@ ECHOA is a React, TypeScript, and Vite portfolio site.
 
 ## Media
 
-- Raster images in the project use WebP.
-- Category galleries discover media from `public/category-assets/<category>/`.
-- Public videos must be smaller than 25 MB; the Vite build checks this limit. Gallery videos load as they approach the viewport.
+- Category galleries fetch `gallery-manifest.json` at runtime from `https://media-echoa.sana.codes`.
+- Gallery images and videos are rendered from their manifest URLs and load lazily as they approach the viewport.
+- Locally hosted MP4 and WebM files in `public/` must be smaller than 25 MB; the Vite config checks this limit.

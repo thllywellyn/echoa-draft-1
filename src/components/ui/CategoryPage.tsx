@@ -1,31 +1,17 @@
 import { useEffect, useState } from "react"
 import { Footer, Header } from "../layout"
 import { DeferredVideo } from "./DeferredVideo"
-import { categoryAssets } from "virtual:category-gallery-assets"
+import {
+  getGalleryManifest,
+  type Category,
+  type GalleryMedia,
+} from "../../data/galleryManifest"
 
-type Category =
-  | "fashion"
-  | "jewellery"
-  | "beauty"
-  | "lifestyle"
-  | "accessories"
-  | "food-and-beverages"
-  | "pet-care"
-
-type SourceCategory = Category
-
-const fallbackCategories: Partial<Record<Category, SourceCategory>> = {
-  accessories: "fashion",
-  "food-and-beverages": "jewellery",
-  "pet-care": "lifestyle",
-}
-
-type GalleryItem = {
-  name: string
-  src?: string
-  video?: boolean
-  automatic?: boolean
-}
+type GalleryItem = GalleryMedia
+type GalleryLoadState =
+  | { status: "loading" }
+  | { status: "error"; message: string }
+  | { status: "success"; items: GalleryItem[] }
 
 function shuffleItems<T>(items: T[]): T[] {
   const shuffled = [...items]
@@ -39,8 +25,8 @@ function shuffleItems<T>(items: T[]): T[] {
 }
 
 function shuffleGalleryItems(items: GalleryItem[]): GalleryItem[] {
-  const photos = shuffleItems(items.filter((item) => !item.video))
-  const videos = shuffleItems(items.filter((item) => item.video))
+  const photos = shuffleItems(items.filter((item) => item.type === "image"))
+  const videos = shuffleItems(items.filter((item) => item.type === "video"))
   const videoSlots = Array.from({ length: photos.length + 1 }, () => [] as GalleryItem[])
   const slotOrder = shuffleItems(videoSlots.map((_, index) => index))
 
@@ -65,6 +51,10 @@ export function CategoryPage({
   const [isMobileGallery, setIsMobileGallery] = useState(() =>
     window.matchMedia("(max-width: 560px)").matches,
   )
+  const [galleryState, setGalleryState] = useState<GalleryLoadState>({
+    status: "loading",
+  })
+  const [retryCount, setRetryCount] = useState(0)
   const titles: Record<Category, string> = {
     fashion: "Fashion",
     jewellery: "Jewellery",
@@ -75,10 +65,7 @@ export function CategoryPage({
     "pet-care": "Pet Care",
   }
   const title = titles[category]
-  const hasCategoryAssets = categoryAssets[category].length > 0
-  const sourceCategory = hasCategoryAssets
-    ? category
-    : fallbackCategories[category] ?? category
+  const gallery = galleryState.status === "success" ? galleryState.items : []
   const galleryLayoutCategory =
     category === "accessories" ||
     category === "food-and-beverages" ||
@@ -86,20 +73,33 @@ export function CategoryPage({
       ? "jewellery"
       : category
 
-  const [gallery] = useState(() => {
-    const excludedFashionAssets = new Set(["a4d6e", "echoa_white", "echoa_red"])
-    const items: GalleryItem[] = categoryAssets[sourceCategory]
-      .filter((asset) => !(category === "fashion" && excludedFashionAssets.has(asset.name)))
-      .map((asset) => ({
-        name: asset.name,
-        src: asset.src,
-        video: asset.video,
-        automatic: true,
-      }))
-    return shuffleGalleryItems(items)
-  })
+  useEffect(() => {
+    let active = true
 
-  const base = `/category-assets/${sourceCategory}`
+    getGalleryManifest()
+      .then((manifest) => {
+        if (active) {
+          setGalleryState({
+            status: "success",
+            items: shuffleGalleryItems(manifest.categories[category]),
+          })
+        }
+      })
+      .catch((cause: unknown) => {
+        if (!active) return
+        setGalleryState({
+          status: "error",
+          message:
+            cause instanceof Error
+              ? cause.message
+              : "An unexpected error occurred while loading the gallery.",
+        })
+      })
+
+    return () => {
+      active = false
+    }
+  }, [category, retryCount])
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 560px)")
@@ -125,11 +125,16 @@ export function CategoryPage({
     }
   }, [selected, gallery.length])
 
+  const retryGallery = () => {
+    setGalleryState({ status: "loading" })
+    setRetryCount((count) => count + 1)
+  }
+
   const renderGalleryItem = (item: GalleryItem, index: number) => {
     const className = [
       "category-gallery__item",
-      item.video && "category-gallery__item--video",
-      item.automatic && "category-gallery__item--auto",
+      item.type === "video" && "category-gallery__item--video",
+      "category-gallery__item--auto",
     ]
       .filter(Boolean)
       .join(" ")
@@ -138,17 +143,17 @@ export function CategoryPage({
       <button
         type="button"
         className={className}
-        key={`${item.name}-${index}`}
+        key={item.id}
         onClick={() => setSelected(index)}
         aria-label={`View ${title} item ${index + 1}`}
       >
-        {item.video ? (
-          <DeferredVideo src={item.src ?? `${base}/${item.name}.mp4`} />
+        {item.type === "video" ? (
+          <DeferredVideo src={item.url} />
         ) : (
           <img
-            src={item.src ?? `${base}/${item.name}.webp`}
+            src={item.url}
             alt=""
-            loading={index > 3 ? "lazy" : "eager"}
+            loading="lazy"
             decoding="async"
           />
         )}
@@ -156,6 +161,34 @@ export function CategoryPage({
       </button>
     )
   }
+
+  const galleryContent =
+    galleryState.status === "loading" ? (
+      <p className="category-gallery__state" role="status">
+        Loading work…
+      </p>
+    ) : galleryState.status === "error" ? (
+      <div className="category-gallery__state" role="alert">
+        <p>Unable to load this gallery: {galleryState.message}</p>
+        <button type="button" onClick={retryGallery}>
+          Try again
+        </button>
+      </div>
+    ) : gallery.length === 0 ? (
+      <p className="category-gallery__state" role="status">
+        More work coming soon.
+      </p>
+    ) : (
+      <div
+        className={
+          isMobileGallery
+            ? "category-gallery__mobile-masonry"
+            : "category-gallery__block category-gallery__block--auto"
+        }
+      >
+        {gallery.map((item, index) => renderGalleryItem(item, index))}
+      </div>
+    )
 
   return (
     <main className="category-page">
@@ -185,15 +218,7 @@ export function CategoryPage({
           className={`category-gallery category-gallery--${galleryLayoutCategory}`}
           aria-label={`${title} portfolio`}
         >
-          {isMobileGallery ? (
-            <div className="category-gallery__mobile-masonry">
-              {gallery.map((item, index) => renderGalleryItem(item, index))}
-            </div>
-          ) : (
-            <div className="category-gallery__block category-gallery__block--auto">
-              {gallery.map((item, index) => renderGalleryItem(item, index))}
-            </div>
-          )}
+          {galleryContent}
         </div>
       </section>
 
@@ -224,17 +249,18 @@ export function CategoryPage({
           >
             ←
           </button>
-          {gallery[selected].video ? (
+          {gallery[selected].type === "video" ? (
             <video
-              src={gallery[selected].src ?? `${base}/${gallery[selected].name}.mp4`}
+              src={gallery[selected].url}
               autoPlay
               muted
               loop
               controls
+              playsInline
             />
           ) : (
             <img
-              src={gallery[selected].src ?? `${base}/${gallery[selected].name}.webp`}
+              src={gallery[selected].url}
               alt={`${title} item ${selected + 1}`}
             />
           )}
