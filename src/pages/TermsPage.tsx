@@ -4,8 +4,8 @@ import { sections, type ContentItem } from "./termsContent"
 import "./TermsPage.css"
 
 const assets = "/assets"
-const logo = `${assets}/b9e70.png`
-const wave = `${assets}/0bf8e.png`
+const logo = `${assets}/echoa_red.webp`
+const wave = `${assets}/0bf8e.webp`
 
 function renderBody(body: ContentItem[]) {
   const content: ReactNode[] = []
