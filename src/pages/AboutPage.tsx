@@ -160,7 +160,7 @@ export default function AboutPage() {
               </h2>
             </div>
             <p>
-              ECHOA is founded and creatively led by Jayshree Pruthi, with a belief in bringing
+              ECHOA is founded and creatively led by Jayshree, with a belief in bringing
               thoughtful ideas and the right creative people together. From creative collaborators
               to production specialists, we bring together the right people and resources around
               each project's needs.
@@ -168,9 +168,9 @@ export default function AboutPage() {
           </div>
           <div className="portrait-grid">
             <article className="portrait">
-              <img src={`${assets}/about/jayashree.webp`} alt="Jayshree Pruthi" />
+              <img src={`${assets}/about/jayashree.webp`} alt="Jayshree" />
               <div className="portrait-caption">
-                <strong>Jayshree Pruthi</strong>
+                <strong>Jayshree</strong>
                 <span>Founder &amp; Creative Lead</span>
               </div>
             </article>

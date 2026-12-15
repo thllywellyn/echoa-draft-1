@@ -26,11 +26,10 @@ export function Footer() {
             <p className="footer-caption">
               Brand Content Company
               <br />
-              91+ 81687828570
+              <a href="tel:+918168782857">+91 81687 82857</a>
             </p>
           </div>
           <nav aria-label="Footer navigation">
-            <span className="footer-heading">Page</span>
             <a href="/#work">Work</a>
             <a href="/#services">Services</a>
             <a href="/about/">About</a>
@@ -38,7 +37,6 @@ export function Footer() {
             <a href="/terms/">Terms &amp; Conditions</a>
           </nav>
           <div className="footer-links">
-            <span className="footer-heading">Social Media</span>
             <a href="mailto:hello@echoa.in">hello@echoa.in</a>
             <a
               href="https://www.instagram.com/echoa.in/"

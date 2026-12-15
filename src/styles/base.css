@@ -1,22 +1,65 @@
 @font-face {
   font-family: 'Inter:Bold';
-  src: url('https://static.figma.com/font/Inter_1') format('woff2');
+  src: url('https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZg.ttf') format('truetype');
   font-style: normal;
   font-weight: 700;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Inter:Medium';
-  src: url('https://static.figma.com/font/Inter_1') format('woff2');
+  src: url('https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZg.ttf') format('truetype');
   font-style: normal;
   font-weight: 500;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Inter:Regular';
-  src: url('https://static.figma.com/font/Inter_1') format('woff2');
+  src: url('https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZg.ttf') format('truetype');
   font-style: normal;
   font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Agrandir:Text Bold';
+  src: url('/assets/fonts/Agrandir-Text_Bold.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Agrandir';
+  src: url('/assets/fonts/Agrandir-Text_Bold.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Agrandir:Narrow';
+  src: url('/assets/fonts/Agrandir-Narrow.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'The Seasons:Regular';
+  src: url('/assets/fonts/The_Seasons-Regular.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'The Seasons';
+  src: url('/assets/fonts/The_Seasons-Regular.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
 }
 
 :root {

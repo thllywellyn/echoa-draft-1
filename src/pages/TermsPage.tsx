@@ -188,11 +188,6 @@ export default function TermsPage() {
                 </div>
               </section>
             ))}
-
-            <p className="publication-note">
-              Effective date, last-updated date, operating entity and business
-              address are to be confirmed by ECHOA before publication.
-            </p>
           </article>
         </div>
 

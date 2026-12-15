@@ -242,7 +242,7 @@ function validatePublicVideoSizes(directory: string) {
 export default defineConfig(({ mode }) => {
   validatePublicVideoSizes(publicAssetsPath)
   const { VITE_SITE_URL } = loadEnv(mode, projectRoot, 'VITE_')
-  const siteUrl = new URL(VITE_SITE_URL || 'https://echoa1.sana.codes').origin
+  const siteUrl = new URL(VITE_SITE_URL || 'https://echoa.in').origin
 
   return {
     plugins: [react(), staticSeoPages(siteUrl)],

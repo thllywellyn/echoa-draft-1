@@ -903,10 +903,6 @@ export const sections: LegalSection[] = [
         kind: "paragraph",
         text: "ECHOA — Brand Content Company",
       },
-      {
-        kind: "paragraph",
-        text: "Website: https://www.echoa.in Email: hello@echoa.in Operating entity: [Insert full legal name] Business address: [Insert official business address]",
-      },
     ],
   },
 ];

@@ -13,7 +13,7 @@ ECHOA is a React, TypeScript, and Vite portfolio site.
 ## Deployment
 
 - Use Node.js 20.19+ or 22.12+.
-- Set `VITE_SITE_URL` to the public site origin before building (defaults to `https://echoa1.sana.codes`).
+- Set `VITE_SITE_URL` to the public site origin before building (defaults to `https://echoa.in`).
 - Run `npm ci` and `npm run build`, then publish the generated `dist/` directory to a static host.
 - The build creates crawlable `/about/` and portfolio category pages, `sitemap.xml`, `robots.txt`, and AI-readable `llms.txt` files.
 - Configure the host to serve each directory's `index.html` for trailing-slash routes.
