@@ -22,7 +22,7 @@ export type GalleryManifest = {
   categories: Record<Category, GalleryMedia[]>
 }
 
-const manifestUrl = "https://media-echoa.sana.codes/gallery-manifest.json"
+const manifestUrl = "https://cdn.echoa.in/gallery-manifest.json"
 let cachedManifest: GalleryManifest | undefined
 let manifestRequest: Promise<GalleryManifest> | undefined
 
