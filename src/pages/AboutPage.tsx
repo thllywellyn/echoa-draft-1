@@ -5,10 +5,10 @@ import "./AboutPage.css"
 const assets = "/assets"
 
 const stats = [
-  ["04", "Categories: fashion, jewellery, beauty, home and living"],
-  ["04", "Stages from first idea to finished asset"],
-  ["02", "Founders leading every project"],
-  ["01", "Belief: be remembered, not just seen"],
+  ["200+", "Brands Campaigns"],
+  ["7", "Days to delivery"],
+  ["90%", "Client retention"],
+  ["4.8", "/5 Client rating"],
 ]
 
 const steps = [
@@ -48,7 +48,7 @@ export default function AboutPage() {
 
       <main id="top">
         <section className="hero" aria-label="ECHOA founders">
-          <img className="hero-layer hero-image" src={`${assets}/categories/fashion.webp`} alt="" />
+          <img className="hero-layer hero-image" src={`${assets}/about/about-hero.webp`} alt="" />
           <div className="hero-shade" />
         </section>
 
@@ -56,10 +56,8 @@ export default function AboutPage() {
           <div className="intro-heading">
             <h1>
               We create content that
-              <br />
               gives brands a presence.
             </h1>
-            <p>We create content that gives brands a presence.</p>
           </div>
           <p className="intro-copy">
             ECHOA is a brand content company working with brands in fashion, jewellery, beauty, and
@@ -92,7 +90,11 @@ export default function AboutPage() {
         <section className="belief section-pad">
           <p className="eyebrow light">What we believe</p>
           <h2>
-            Brands deserve to be remembered, <em>not just seen.</em>
+            Brands deserve to
+            <br />
+            be <em>remembered,</em>
+            <br />
+            not just seen.
           </h2>
           <div className="belief-grid">
             <p>In a world constantly producing more content, being visible is no longer enough.</p>
@@ -106,7 +108,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="process section-pad" id="services">
+        {/* <section className="process section-pad" id="services">
           <div className="section-intro">
             <p className="eyebrow">How we work</p>
             <h2>From a thought to something tangible.</h2>
@@ -124,7 +126,7 @@ export default function AboutPage() {
               </article>
             ))}
           </div>
-        </section>
+        </section> */}
 
         <section className="services section-pad">
           <div className="services-copy">
@@ -152,18 +154,15 @@ export default function AboutPage() {
         <section className="people section-pad" id="people">
           <div className="people-heading">
             <div>
-              <p className="eyebrow">The people behind the work</p>
+              <p className="eyebrow">Meet the Founders</p>
               <h2>
-                Creative thinking,
-                <br />
-                <em>with a collaborative spirit.</em>
+                Harshita Pandey & Jayshree Pruthi
+                <br/>
+                <em>Co-founders, ECHOA</em>
               </h2>
             </div>
             <p>
-              ECHOA is founded and creatively led by Jayshree, with a belief in bringing
-              thoughtful ideas and the right creative people together. From creative collaborators
-              to production specialists, we bring together the right people and resources around
-              each project's needs.
+              Bringing together experience in front of the camera and vision behind it, Harshita and Jayshree founded ECHOA with a shared passion for creating meaningful brand content. With Harshita’s experience in acting, modelling and on-set production, and Jayshree’s eye for creative direction, strategy and building ideas from the ground up, they bring two complementary perspectives to every project. What began with a chance meeting on a production set grew into a friendship, a shared vision and eventually, ECHOA.
             </p>
           </div>
           <div className="portrait-grid">

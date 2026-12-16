@@ -286,16 +286,16 @@ export default function App() {
           <span>Studio / ECHOA</span>
         </div>
         <div className="about__copy">
-          <p className="eyebrow">About the ECHOA</p>
+          <p className="eyebrow">The ECHOA</p>
           <h2>We create content that gives brands a presence.</h2>
-          <p className="description">
+          {/* <p className="description">
             ECHOA creates content for fashion, jewellery, beauty, and home and
             living brands.
             <br />
             We bring together strategy, creative direction and production to
             create considered content that helps brands communicate who they
             are, what they stand for and why they matter.
-          </p>
+          </p> */}
           <a className="text-link" href="/about/">
             About us <span>↗</span>
           </a>
