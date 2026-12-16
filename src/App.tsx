@@ -6,7 +6,7 @@ import {
   SectionIntro,
   WorkGrid,
 } from "./components/ui"
-import { lazy, Suspense, useEffect, useState } from "react"
+import { Fragment, lazy, Suspense, useEffect, useState } from "react"
 
 const AboutPage = lazy(() => import("./pages/AboutPage"))
 const TermsPage = lazy(() => import("./pages/TermsPage"))
@@ -27,6 +27,13 @@ const categories = [
   "pet-care",
 ] as const
 type Category = (typeof categories)[number]
+
+const stats = [
+  ["200+", "Brands Campaigns"],
+  ["7", "Days to delivery"],
+  ["90%", "Client retention"],
+  ["4.8", "/5 Client rating"],
+] as const
 
 const categoryImages: Record<Category, string> = {
   fashion: "/assets/categories/fashion.webp",
@@ -318,6 +325,26 @@ export default function App() {
           the next.
         </SectionIntro>
         <Accordion items={services} />
+      </section>
+
+      <section className="stats section-shell" aria-label="ECHOA at a glance">
+        <p className="stats-lead">
+          Strategy, creative direction and production, brought together to create content for
+          brands.
+        </p>
+        <div className="stats-grid">
+          {stats.map(([number, label], index) => (
+            <Fragment key={label}>
+              <div className="stat">
+                <strong>{number}</strong>
+                <span>{label}</span>
+              </div>
+              {index < stats.length - 1 && (
+                <span className="stats-divider" aria-hidden="true" />
+              )}
+            </Fragment>
+          ))}
+        </div>
       </section>
 
       <section className="contact" id="contact">

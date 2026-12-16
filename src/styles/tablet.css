@@ -6,6 +6,27 @@ Tablet styles (601px to 900px)
     width: min(100% - 40px, 680px);
   }
 
+  .services {
+    padding-block: 56px 16px;
+  }
+
+  .stats {
+    padding-block: 24px 56px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 36px;
+  }
+
+  .stats-divider {
+    display: none;
+  }
+
+  .stat:nth-of-type(even) {
+    border-left: 1px solid #d9d9d9;
+  }
+
   .site-header {
     height: 68px;
     padding-inline: 20px;

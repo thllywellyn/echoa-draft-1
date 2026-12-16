@@ -231,6 +231,8 @@ Desktop styles (901px and above)
   width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   touch-action: pan-x pan-y;
@@ -245,6 +247,7 @@ Desktop styles (901px and above)
   display: flex;
   width: max-content;
   flex-wrap: nowrap;
+  will-change: transform;
 }
 
 .work-grid__group {
@@ -506,10 +509,10 @@ Desktop styles (901px and above)
 .film {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   height: clamp(320px, 39.722vw, 572px);
   overflow: hidden;
-  padding-inline: clamp(24px, 4.861vw, 70px);
+  padding: clamp(24px, 4.861vw, 70px) clamp(24px, 4.861vw, 70px) 0;
   background: #970e19;
 }
 
@@ -624,7 +627,7 @@ Desktop styles (901px and above)
 
 /* Section: Services */
 .services {
-  padding-block: 80px 75px;
+  padding-block: 64px 16px;
 }
 
 .services .section-intro {
@@ -632,6 +635,57 @@ Desktop styles (901px and above)
 }
 
 /* Component: Contact form */
+.stats {
+  padding-block: 24px 64px;
+}
+
+.stats-lead {
+  max-width: 760px;
+  margin-bottom: 40px;
+  font-family: "Inter:Medium", Arial, sans-serif;
+  font-size: 28px;
+  line-height: 40px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr 1px 1fr 1px 1fr;
+}
+
+.stat {
+  min-height: 126px;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.stat strong {
+  color: var(--red);
+  font-family: "Inter:Medium", Arial, sans-serif;
+  font-size: 64px;
+  font-weight: 600;
+  letter-spacing: -2.56px;
+  line-height: 64px;
+}
+
+.stat span {
+  margin-top: 14px;
+  color: #4a4a4a;
+  font-size: 18px;
+  line-height: 23.8px;
+}
+
+.stats-divider {
+  align-self: center;
+  justify-self: center;
+  width: 126px;
+  height: 1px;
+  background: #d9d9d9;
+  transform: rotate(90deg);
+}
+
 .contact {
   background: var(--red);
   color: #fff;
