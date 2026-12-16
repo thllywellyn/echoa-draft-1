@@ -88,7 +88,7 @@ Mobile styles (600px and below)
   .hero-ripple {
     top: -50px;
     left: -150px;
-    scale: 80%;
+    scale: 82%;
     transform: rotate(6.972deg);
     padding-bottom: 45px;
   }
