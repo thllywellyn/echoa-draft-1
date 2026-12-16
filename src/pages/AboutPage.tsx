@@ -11,22 +11,6 @@ const stats = [
   ["4.8", "/5 Client rating"],
 ]
 
-const steps = [
-  ["Strategy", "Understanding the brand and building a purposeful content direction."],
-  [
-    "Creative direction",
-    "Shaping concepts, visual language, storytelling and the overall creative approach.",
-  ],
-  [
-    "Production",
-    "Bringing ideas to life through thoughtful shoots and coordinated creative production.",
-  ],
-  [
-    "Execution",
-    "Turning finished content into ready-to-use brand assets and supporting publishing where required.",
-  ],
-]
-
 const disciplines = [
   ["Fashion", "/fashion/"],
   ["Jewellery", "/jewellery/"],
