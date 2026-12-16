@@ -86,12 +86,11 @@ Mobile styles (600px and below)
   }
 
   .hero-ripple {
-    width: 936.135px;
-    height: 514.763px;
     top: -50px;
-    left: -100px;
+    left: -150px;
+    scale: 80%;
     transform: rotate(6.972deg);
-    aspect-ratio: 411/226;
+    padding-bottom: 45px;
   }
 
   .hero-content {
