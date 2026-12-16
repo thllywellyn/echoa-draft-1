@@ -128,7 +128,7 @@ function staticSeoPages(siteUrl: string): Plugin {
       for (const page of seoPages) {
         const pageUrl = page.path ? `${siteUrl}/${page.path}/` : `${siteUrl}/`
         const html = template
-          .replaceAll('__SEO_TITLE__', page.title)
+          // .replaceAll('__SEO_TITLE__', page.title)
           .replaceAll('__SEO_DESCRIPTION__', page.description)
           .replaceAll('__CANONICAL_URL__', pageUrl)
           .replace('__JSON_LD__', structuredData)
