@@ -89,8 +89,10 @@ Desktop styles (901px and above)
 /* Section: Hero */
 .hero {
   position: relative;
-  height: 576px;
-  overflow: hidden;
+  z-index: 0;
+  height: 500px;
+  overflow-x: clip;
+  overflow-y: visible;
   background: white;
 }
 
@@ -146,12 +148,9 @@ Desktop styles (901px and above)
 
 .hero-ripple {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 2098.753px;
-  height: 1154.064px;
-  transform: rotate(-77deg);
-  aspect-ratio: 411/226;
+  top: -100px;
+  left: 200px;
+  rotate: 60deg;
   pointer-events: none;
 }
 
@@ -401,6 +400,8 @@ Desktop styles (901px and above)
 }
 
 .capabilities {
+  position: relative;
+  z-index: 1;
   background: var(--red);
   padding-block: 52px 60px;
 }
@@ -695,7 +696,58 @@ Desktop styles (901px and above)
 .contact__inner {
   display: grid;
   grid-template-columns: minmax(0, 528px) minmax(480px, 638px);
-  gap: 134px;
+  column-gap: 134px;
+  row-gap: 40px;
+}
+
+.contact__direct {
+  grid-column: 1 / -1;
+  padding-top: 28px;
+  border-top: 1px solid rgba(248, 244, 237, 0.35);
+}
+
+.contact__direct-label {
+  margin: 0 0 18px;
+  color: var(--cream);
+  font-family: "Inter:Medium", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.contact__direct-links {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.contact__direct-links a {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid rgba(248, 244, 237, 0.65);
+  border-radius: 0;
+  color: var(--cream);
+  font-family: "Inter:Medium", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.contact__direct-links a:hover,
+.contact__direct-links a:focus-visible {
+  background: var(--cream);
+  color: var(--red);
+  outline: none;
+}
+
+.contact__direct-links a span {
+  flex: 0 0 auto;
+  font-size: 16px;
 }
 
 .submit-link {

@@ -189,7 +189,7 @@ export default function App() {
       <Header />
 
       <section className="hero" id="home">
-        <img className="hero-ripple" src={`${A}/0bf8e.webp`} alt="" />
+        <img className="hero-ripple" src={`${A}/hero-ripple.webp`} alt="" />
         <div className="section-shell hero-content">
           <a href="#home" className="logo" aria-label="Echoa home">
             <img src={`${A}/echoa_red.webp`} alt="Echoa" />
@@ -381,8 +381,41 @@ export default function App() {
               </p>
             </div>
           </div>
+          <div className="contact__direct" aria-label="Direct contact options">
+            <p className="contact__direct-label">Prefer to reach out directly?</p>
+            <div className="contact__direct-links">
+              <a
+                href="https://api.whatsapp.com/send/?phone=918168782857&text=Hi+ECHOA%21+I%27d+love+to+connect"
+                target="_blank"
+                rel="noreferrer"
+              >
+                WhatsApp Us <span aria-hidden="true">↗</span>
+              </a>
+              <a href="tel:+918168782857">
+                Call Us <span aria-hidden="true">↗</span>
+              </a>
+              {/* <a href="mailto:hello@echoa.in">
+                Mail Us <span aria-hidden="true">↗</span>
+              </a> */}
+              <a
+                href="https://www.instagram.com/echoa.in/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                DM Us <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/company/echoa-in/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Connect With Us <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
         </div>
       </section>
+
       <Footer />
     </main>
   )

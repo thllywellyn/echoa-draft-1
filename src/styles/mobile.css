@@ -83,14 +83,14 @@ Mobile styles (600px and below)
   .hero {
     height: auto;
     min-height: 646px;
+    overflow: hidden;
   }
 
   .hero-ripple {
-    top: -50px;
-    left: -150px;
-    scale: 82%;
-    transform: rotate(6.972deg);
-    padding-bottom: 45px;
+    scale: 0.7;
+    rotate: -180deg;
+    left: -700px;
+    top: -450px;
   }
 
   .hero-content {
@@ -293,6 +293,26 @@ Mobile styles (600px and below)
   .contact__inner {
     width: calc(100% - 32px);
     gap: 20px;
+  }
+
+  .contact__direct {
+    padding-top: 22px;
+  }
+
+  .contact__direct-label {
+    margin-bottom: 14px;
+  }
+
+  .contact__direct-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .contact__direct-links a {
+    min-height: 56px;
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 17px;
   }
 
   .contact .section-intro {

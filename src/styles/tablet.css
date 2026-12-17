@@ -72,13 +72,14 @@ Tablet styles (601px to 900px)
   .hero {
     height: 62vw;
     min-height: 370px;
+    overflow-x: clip;
+    overflow-y: visible;
   }
 
   .hero-ripple {
-    width: 936.135px;
-    height: 514.763px;
-    transform: rotate(65deg);
-    aspect-ratio: 411/226;
+    top: -250px;
+    left: -258px;
+    rotate: 229deg;
   }
 
   .hero-content {
@@ -149,5 +150,9 @@ Tablet styles (601px to 900px)
 
   .contact__inner {
     width: min(100% - 40px, 680px);
+  }
+
+  .contact__direct-links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
