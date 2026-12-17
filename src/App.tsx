@@ -389,27 +389,47 @@ export default function App() {
                 target="_blank"
                 rel="noreferrer"
               >
-                WhatsApp Us <span aria-hidden="true">↗</span>
+                <span className="contact__direct-label-content">
+                  <i className="bx bxl-whatsapp" aria-hidden="true" />
+                  WhatsApp Us
+                </span>
+                <i className="bx bx-right-arrow-alt" aria-hidden="true" />
               </a>
               <a href="tel:+918168782857">
-                Call Us <span aria-hidden="true">↗</span>
+                <span className="contact__direct-label-content">
+                  <i className="bx bx-phone" aria-hidden="true" />
+                  Call Us
+                </span>
+                <i className="bx bx-right-arrow-alt" aria-hidden="true" />
               </a>
               {/* <a href="mailto:hello@echoa.in">
-                Mail Us <span aria-hidden="true">↗</span>
+                <span className="contact__direct-label-content">
+                  <i className="bx bx-envelope" aria-hidden="true" />
+                  Mail Us
+                </span>
+                <i className="bx bx-right-arrow-alt" aria-hidden="true" />
               </a> */}
               <a
                 href="https://www.instagram.com/echoa.in/"
                 target="_blank"
                 rel="noreferrer"
               >
-                DM Us <span aria-hidden="true">↗</span>
+                <span className="contact__direct-label-content">
+                  <i className="bx bxl-instagram" aria-hidden="true" />
+                  DM Us
+                </span>
+                <i className="bx bx-right-arrow-alt" aria-hidden="true" />
               </a>
               <a
                 href="https://www.linkedin.com/company/echoa-in/"
                 target="_blank"
                 rel="noreferrer"
               >
-                Connect With Us <span aria-hidden="true">↗</span>
+                <span className="contact__direct-label-content">
+                  <i className="bx bxl-linkedin-square" aria-hidden="true" />
+                  Connect With Us
+                </span>
+                <i className="bx bx-right-arrow-alt" aria-hidden="true" />
               </a>
             </div>
           </div>
